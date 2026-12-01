@@ -32,6 +32,10 @@ Circuit Forge now includes a client-side, label-level Wiring Guide powered by `w
 
 This is not an electrical simulator, netlist builder or circuit safety checker. It cannot infer indirect paths, breadboard internal continuity, board variants, pin modes, component values, voltage drops, current, power, shorts through unmodelled connections or real hardware wiring. The battery label is nominal and actual pack voltage varies. A missing warning does not mean a circuit is safe. Verify the exact board and module documentation before connecting or powering hardware.
 
+## Circuit Forge Pin Reference scope and limitations
+
+Circuit Forge now has a static, selectable pin-reference panel covering the Arduino UNO R3 pin groups, an example HC-SR04 mapping, a micro-servo signal/power note, an external LED reference and breadboard continuity basics. The references are rendered locally from `pin-reference.js`; they are not connected to the actual canvas wires or component variants, and they do not build a netlist, calculate current or verify a circuit. The HC-SR04 example assumes a standard module and a 5 V-tolerant UNO. The exact hardware documentation and limits take priority. Eight Node regression tests cover the profiles and their caution notes.
+
 ## Sensor Atlas scope and limitations
 
 The Sensor Atlas is a static educational reference, not a hardware detector or live telemetry service. Its catalogue covers HC-SR04, HC-SR501 PIR, DHT11, DHT22/AM2302, BMP280, MPU-6050, DS18B20, LDR, capacitive soil-moisture modules, IR obstacle modules, BH1750 and SHT31. Search, category filtering, detail selection, copy-code controls and side-by-side comparison are client-side features; no account, AI service or backend is connected.
@@ -50,14 +54,14 @@ The Physics Lab is a simplified educational approximation, not a validated scien
 
 1. Improve the shared app foundation, responsive navigation and accessibility. The visual landing-page prototype is available in `ocunova-visuals.html`.
 2. Connect the 3D Workspace, Model Studio and Circuit Forge through a consistent project format — the shared `ocunova-project-v1` container now carries 3D scenes and visual circuit layouts; browser hand-off testing remains.
-3. Continue expanding documented pin maps and board-specific variants. The initial label-level Circuit Forge Wiring Guide is implemented as advisory only; its rules need broader verified board coverage before stronger claims are possible. The first 12-sensor Sensor Atlas is available.
+3. Expand documented pin maps and board-specific variants. Circuit Forge now includes a static Arduino UNO R3, HC-SR04, servo, LED and breadboard reference panel, alongside the label-level Wiring Guide and first 12-sensor Sensor Atlas; these references are educational, not circuit validation.
 4. Expand guided lessons and build a more complete, validated simulation layer.
 5. Add secure AI-assisted project generation only when a server-side integration is available.
 6. Add verified PDF/PPT project documentation exports.
 
 ## Automated project and wiring-guide tests
 
-Run `npm test` with Node.js 18 or later to execute both regression suites. They use Node's built-in test runner and have no third-party package dependencies. The repository contains 28 cases: 18 for canonical 3D-plus-circuit project creation and normalisation, legacy 3D and Circuit Forge exports, defaults, label cleaning, object and circuit limits, supported types, duplicate IDs and wires, color validation, finite positions and transforms, dangling connections and port-index bounds; plus 10 for wiring-guide warnings, recognised power/ground/signal labels, contextual notes and unclassified endpoints.
+Run `npm test` with Node.js 18 or later to execute all three regression suites. They use Node's built-in test runner and have no third-party package dependencies. The repository contains 36 cases: 18 for canonical 3D-plus-circuit project creation and normalisation, legacy 3D and Circuit Forge exports, defaults, label cleaning, object and circuit limits, supported types, duplicate IDs and wires, color validation, finite positions and transforms, dangling connections and port-index bounds; 10 for Wiring Guide warnings and notes; and 8 for the UNO and module pin-reference profiles, labels, caution notes and unknown profile handling.
 
 ## Development and privacy principles
 
@@ -76,6 +80,7 @@ Run `npm test` with Node.js 18 or later to execute both regression suites. They 
 - The Guided Learning Path and updated landing page were fetched back from GitHub; their inline JavaScript passed V8 syntax parsing, five lesson modules and 15 tasks were confirmed, and the lesson tool destinations were checked against the repository entry points.
 - The Sensor Atlas and updated landing page were fetched back from GitHub. JavaScript syntax parsing passed for both inline scripts; the catalogue data check confirmed 12 unique entries with the required fields and starter examples.
 - The new `wiring-guide.js`, `tests/wiring-guide.test.mjs` and updated Circuit Forge module script were fetched back from GitHub and passed V8 syntax parsing. All 10 wiring-guide cases and all 18 project-format cases passed in a V8 harness with a strict assertion shim (28/28). The actual `npm test` command has not yet been run against this 28-case suite in Node.js.
+- The new `pin-reference.js` and `tests/pin-reference.test.mjs` were syntax-checked and the 8 pin-reference tests were run with Node.js (8/8 passed). Circuit Forge was updated to import and render the selected profile, and source checks confirmed the selector, renderer and five profile options are present. The full repository `npm test` run remains unavailable in this environment because a GitHub clone attempt could not resolve the network host; the existing 28-case suites have not been rerun in Node during this update.
 - The shared 3D-and-circuit project hand-off has not yet been browser-tested between pages. Manual export/import checks in a modern browser are still required; Three.js rendering additionally requires WebGL and network access to the CDN dependencies.
 - These are source-level and V8-harness checks only, not browser/device runtime tests. The Wiring Guide has not been browser-tested or compared with physical circuits; its findings are advisory and label-based. Circuit Forge has not been browser-tested for cross-page import/export, and its connections remain visual only. The Guided Learning Path has not been browser-tested across devices; local-storage persistence and interactions still need manual browser testing. The Sensor Atlas has not been browser-tested or connected to physical sensors; starter sketches have not been compiled against hardware.
 - The Physics Lab has not yet been browser-tested across devices or independently validated against a physics reference.
